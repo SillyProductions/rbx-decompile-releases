@@ -1,0 +1,110 @@
+name: Bug Report
+description: Report a decompilation, reconstruction, crash, or runtime issue
+title: "[Bug]: "
+labels: ["bug"]
+body:
+    - type: markdown
+      attributes:
+          value: |
+              Please fill out all required fields below so the issue can be reproduced.
+
+    - type: input
+      id: version
+      attributes:
+          label: Release Version
+          description: Output of `rbx-decompile --version` or `rbx_decompile_version()`, or the release tag you downloaded.
+          placeholder: "e.g. v0.3.11"
+      validations:
+          required: true
+
+    - type: dropdown
+      id: platform
+      attributes:
+          label: Platform / Archive
+          description: Which release package and OS/architecture are you using?
+          options:
+              - windows-amd64 (.zip)
+              - linux-amd64 (.tar.gz)
+              - linux-arm64 (.tar.gz)
+              - darwin-arm64 (.tar.gz)
+              - darwin-amd64 (.tar.gz)
+              - Other
+      validations:
+          required: true
+
+    - type: dropdown
+      id: interface
+      attributes:
+          label: How are you using rbx-decompile?
+          description: Select the interface you are invoking.
+          options:
+              - CLI (rbx-decompile / rbx-decompile.exe)
+              - C-ABI Shared Library (rbx-decompile.dll / .so / .dylib)
+              - Python HTTP Server (rbx-decompile-webserver.py)
+              - Other
+      validations:
+          required: true
+
+    - type: textarea
+      id: invocation
+      attributes:
+          label: Exact Command / Arguments / API Call
+          description: |
+              Provide the exact CLI command and flags, DLL function call and parameter values, or HTTP request parameters you used.
+          placeholder: |
+              CLI example:
+              rbx-decompile --decompile --opcode-encoding roblox --smarttypes roblox my_file.rbxm
+
+              DLL example:
+              rbx_decompile_luac(data, data_len, /*roblox_opcodes=*/1, "MyScript", "roblox", /*exact_bytecode=*/0, ...)
+      validations:
+          required: true
+
+    - type: dropdown
+      id: input_type
+      attributes:
+          label: Input Type
+          description: What kind of input triggers this issue?
+          options:
+              - Standalone Luau bytecode (.luac / .luau / raw bytes)
+              - ROBLOX Encoded Luau bytecode (.luac / .luau / raw bytes)
+              - Binary Roblox model (.rbxm)
+              - Binary Roblox place (.rbxl)
+              - Other
+      validations:
+          required: true
+
+    - type: textarea
+      id: repro_input
+      attributes:
+          label: Bytecode / .rbxm / .rbxl Sample
+          description: |
+              Attach the failing bytecode, `.rbxm`, or `.rbxl` file so we can reproduce the issue.
+              - **File upload:** Please **compress files into a `.zip`** first, then drag and drop it here.
+              - **Small bytecode:** You can also paste Base64 or hex-encoded bytecode directly.
+              - **Large files (>25 MB):** Link to a direct download if it exceeds GitHub's upload limit.
+              - **Source Code:** If you have the original non-compiled source, please include it here aswell.
+          placeholder: "Drag & drop a .zip containing your bytecode / .rbxm / .rbxl, or paste Base64/hex bytecode here..."
+      validations:
+          required: true
+
+    - type: textarea
+      id: description
+      attributes:
+          label: Issue Description
+          description: |
+              Describe what went wrong (e.g., crash/panic, invalid Luau syntax, wrong semantics, failed reconstruction) and what you expected to happen.
+              If this is a `.rbxm`/`.rbxl` with multiple scripts, please mention which script path/name is affected.
+          placeholder: "Describe the bug and expected behavior..."
+      validations:
+          required: true
+
+    - type: textarea
+      id: output
+      attributes:
+          label: Actual Output / Error Message (Optional)
+          description: Paste any console output, C-ABI status code / `out_error`, or the broken snippet of decompiled Luau (and `--ir` output if available).
+          placeholder: |
+              Paste error logs or broken decompiled output here...
+      validations:
+          required: false
